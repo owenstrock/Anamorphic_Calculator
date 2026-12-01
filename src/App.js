@@ -32,6 +32,7 @@ const cameraList = [
   { id: 'red-vraptor', name: 'RED V-RAPTOR 8K VV', lensCircles: ['full-frame', 'super-35', 'super-16'], isCrop: { 'super-35': true, 'super-16': true }, format: 'digital' },
   { id: 'sony-burano', name: 'Sony Burano', lensCircles: ['full-frame', 'super-35'], isCrop: { 'super-35': true }, format: 'digital' },
   { id: 'sony-fx3', name: 'Sony FX3', lensCircles: ['full-frame'], format: 'digital' },
+  { id: 'sony-fx5', name: 'Sony FX5', lensCircles: ['full-frame', 'super-35'], isCrop: { 'super-35': true }, format: 'digital' },
   { id: 'sony-fx6', name: 'Sony FX6', lensCircles: ['full-frame'], format: 'digital' },
   { id: 'sony-fx9', name: 'Sony FX9', lensCircles: ['full-frame', 'super-35'], isCrop: { 'super-35': true }, format: 'digital' },
   { id: 'sony-venice', name: 'Sony Venice', lensCircles: ['full-frame', 'super-35'], isCrop: { 'super-35': true }, format: 'digital' },
@@ -39,11 +40,12 @@ const cameraList = [
 ];
 
 const filmFormats = [
-  { id: 'super-16mm', name: 'Super 16mm (12.52×7.41mm)', negativeWidth: 12.52, negativeHeight: 7.41, squeeze: 2.0, projectedAspectRatio: 2.39 },
+  { id: 'standard-16mm', name: '16mm (10.26×7.49mm)', negativeWidth: 10.26, negativeHeight: 7.49, squeeze: 2.0, projectedAspectRatio: 2.39 },
+  { id: 'super-16mm', name: 'Super 16mm (12.52×7.41mm)', negativeWidth: 12.52, negativeHeight: 7.41, squeeze: 2.0, projectedAspectRatio: 2.39, hidden: true },
   { id: 'super-35-2perf', name: 'Super 35mm 2-perf (24.9×9.35mm)', negativeWidth: 24.9, negativeHeight: 9.35, squeeze: 2.0, projectedAspectRatio: 2.39, hidden: true },
   { id: 'super-35-3perf', name: 'Super 35mm 3-perf (24.9×13.9mm)', negativeWidth: 24.9, negativeHeight: 13.9, squeeze: 2.0, projectedAspectRatio: 2.39, hidden: true },
   { id: 'super-35-4perf', name: '35mm (20.96×17.53mm)', negativeWidth: 20.96, negativeHeight: 17.53, squeeze: 2.0, projectedAspectRatio: 2.39 },
-  { id: 'super-35-full', name: 'Super 35mm (24.84×18.67mm)', negativeWidth: 24.84, negativeHeight: 18.67, squeeze: 2.0, projectedAspectRatio: 2.39 },
+  { id: 'super-35-full', name: 'Super 35mm (24.84×18.67mm)', negativeWidth: 24.84, negativeHeight: 18.67, squeeze: 2.0, projectedAspectRatio: 2.39, hidden: true },
   { id: '65mm', name: '65mm (52.63×23.01mm)', negativeWidth: 52.63, negativeHeight: 23.01, squeeze: 1.25, projectedAspectRatio: 2.76 },
 ];
 
@@ -164,6 +166,13 @@ const sensorImageCircle = {
   'sony-fx3-4k-dci': 'full-frame',
   'sony-fx3-4k-uhd': 'full-frame',
   'sony-fx3-hd': 'full-frame',
+  'sony-fx5-5k-og': 'full-frame',
+  'sony-fx5-5k-169': 'full-frame',
+  'sony-fx5-5k-179': 'full-frame',
+  'sony-fx5-ffc-169': 'full-frame',
+  'sony-fx5-ffc-179': 'full-frame',
+  'sony-fx5-ffc-uhd': 'full-frame',
+  'sony-fx5-s35-169': 'super-35',
   'sony-fx6-4k-dci': 'full-frame',
   'sony-fx6-4k-uhd': 'full-frame',
   'sony-fx6-hd': 'full-frame',
@@ -355,6 +364,15 @@ const sensorsByCamera = {
     'sony-burano-s35-169':   { name: 'Sony BURANO - S35 5.8K 16:9 (5760x3240)', width: 24.0, height: 13.5, pixels: '5760 x 3240', aspectRatio: '16:9' },
     'sony-burano-s35c-4k':   { name: 'Sony BURANO - S35c 4K 17:9 (4096x2160)', width: 17.0, height: 9.0, pixels: '4096 x 2160', aspectRatio: '17:9' },
     'sony-burano-hd':        { name: 'Sony BURANO - HD FFc (1920x1080)', width: 33.6, height: 18.9, pixels: '1920 x 1080', aspectRatio: '16:9' },
+  },
+  'sony-fx5': {
+    'sony-fx5-5k-og':   { name: 'Sony FX5 - 5K 3:2 Open Gate (4992x3328)', width: 35.9, height: 24.0, pixels: '4992 x 3328', aspectRatio: '3:2' },
+    'sony-fx5-5k-169':  { name: 'Sony FX5 - 5K 16:9 FF (4992x2808)', width: 35.9, height: 20.2, pixels: '4992 x 2808', aspectRatio: '16:9' },
+    'sony-fx5-5k-179':  { name: 'Sony FX5 - 5K 17:9 FF (4992x2632)', width: 35.9, height: 18.9, pixels: '4992 x 2632', aspectRatio: '17:9' },
+    'sony-fx5-ffc-169': { name: 'Sony FX5 - FFc 16:9 (4552x2560)', width: 32.7, height: 18.4, pixels: '4552 x 2560', aspectRatio: '16:9' },
+    'sony-fx5-ffc-179': { name: 'Sony FX5 - FFc 17:9 (4552x2400)', width: 32.7, height: 17.3, pixels: '4552 x 2400', aspectRatio: '17:9' },
+    'sony-fx5-ffc-uhd': { name: 'Sony FX5 - FFc 4K UHD (3840x2160)', width: 27.6, height: 15.5, pixels: '3840 x 2160', aspectRatio: '16:9' },
+    'sony-fx5-s35-169': { name: 'Sony FX5 - S35 16:9 (3264x1836)', width: 23.5, height: 13.2, pixels: '3264 x 1836', aspectRatio: '16:9' },
   },
   'sony-fx6': {
     'sony-fx6-4k-dci': { name: 'Sony FX6 - 4K DCI (4096x2160)', width: 35.84, height: 19.0, pixels: '4096 x 2160', aspectRatio: '17:9' },
@@ -634,6 +652,7 @@ const sensorsByCamera = {
 };
 
 function ParametersPanel(props) {
+  const selectCls = 'w-full bg-gray-100 border border-black border-opacity-15 text-black pl-4 pr-10 py-2 rounded appearance-none focus:outline-none focus:border-slate-400 transition-all cursor-pointer font-mono text-sm';
   const { state, setState, cameras = [], sensors = {}, isComparison = false, formatType = 'digital', filmFormats = [], onDuplicate, accentColor = null, collapseAll = false } = props;
   const [localCustomPixelWidth, setLocalCustomPixelWidth] = React.useState(() => state.customPixelWidth || '');
   const [localCustomPixelHeight, setLocalCustomPixelHeight] = React.useState(() => state.customPixelHeight || '');
@@ -863,10 +882,25 @@ function ParametersPanel(props) {
             setState({ ...state, camera: e.target.value, sensorFormat: '', bypassCamera: false });
           }
         }}
-        className="w-full bg-gray-100 border border-black border-opacity-15 text-black pl-4 pr-10 py-2 rounded appearance-none focus:outline-none focus:border-slate-400 transition-all cursor-pointer font-mono text-sm"
+        className={selectCls}
       >
         <option value="">{formatType === 'film' ? '-- Please Select Format --' : '-- Please Select Camera --'}</option>
-        {(formatType === 'film' ? filmFormats.filter(f => !f.hidden) : cameras).map((item) => (
+        {formatType === 'film' ? (<>
+          <optgroup label="Standard Format">
+            {filmFormats.filter(f => !f.hidden).map((item) => (
+              <option key={item.id} value={item.id} className="bg-white text-black">
+                {item.displayName || item.name}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="Non-Standard Format">
+            {filmFormats.filter(f => f.hidden).map((item) => (
+              <option key={item.id} value={item.id} className="bg-white text-black">
+                {item.displayName || item.name}
+              </option>
+            ))}
+          </optgroup>
+        </>) : cameras.map((item) => (
           <option key={item.id} value={item.id} className="bg-white text-black">
             {item.displayName || item.name}
           </option>
@@ -895,7 +929,7 @@ function ParametersPanel(props) {
       <select
         value={state.sensorFormat}
         onChange={(e) => setState({ ...state, sensorFormat: e.target.value, useCustomPixels: false })}
-        className="w-full bg-gray-100 border border-black border-opacity-15 text-black pl-4 pr-10 py-2 rounded appearance-none focus:outline-none focus:border-slate-400 transition-all cursor-pointer font-mono text-sm"
+        className={selectCls}
       >
         <option value="">-- Please Select Sensor Format --</option>
         {Object.entries(sensors).map(([key, sensor]) => {
@@ -1045,7 +1079,6 @@ function ParametersPanel(props) {
         >
           <div className="text-center leading-snug break-all">
             <div>{opt.label}</div>
-            <div style={{fontSize: '0.65rem'}} className="opacity-60 mt-0.5">{opt.divisor}</div>
           </div>
         </button>
       ))}
@@ -1092,6 +1125,7 @@ function ParametersPanel(props) {
 }
 
 export default function AnamorphicCalculator() {
+  const btnClass = (active) => `px-6 py-1.5 rounded text-sm font-bold transition-all border ${active ? 'bg-slate-400 text-gray-900 border-slate-400' : 'bg-white text-black border-black border-opacity-20 hover:border-opacity-40'}`;
   const [formatType, setFormatType] = useState('digital'); // 'digital' or 'film'
 
   const [selectedCamera, setSelectedCamera] = useState('');
@@ -1263,7 +1297,7 @@ export default function AnamorphicCalculator() {
       croppedPixelWidth = desqueezedCroppedWidth;
     }
 
-    const netflixCompliance = calculateNetflixCompliance(squeeze, desiredAR, pixelWidth, pixelHeight);
+    const netflixCompliance = calculateNetflixCompliance(squeeze, desiredAR, pixelWidth, pixelHeight, Math.round(croppedPixelWidth), Math.round(croppedPixelHeight));
 
     return {
       pixelWidth: Math.round(pixelWidth),
@@ -1299,23 +1333,20 @@ export default function AnamorphicCalculator() {
     const w = parseInt(sensorPixelWidth);
     const h = parseInt(sensorPixelHeight);
 
-    // Netflix only publishes minimums up to 2.40:1
     if (r > 2.40) {
       return { compliant: null, minRequired: null, unpublished: true };
     }
 
-    // Netflix minimum capture formula:
-    // H_min = ⌈√(UHD_AREA × S / R)⌉  — minimum capture height for UHD-equivalent pixel area
-    // W_min = ⌈(R / S) × H_min⌉       — minimum capture width preserving squeezed AR
-    // Based on Netflix constraint: captured_W × captured_H ≥ 3840 × 2160
+    // Netflix minimum in squeezed sensor terms
     const minHeight = Math.ceil(Math.sqrt((NETFLIX_UHD_AREA * s) / r));
     const minWidth = Math.ceil((r / s) * minHeight);
 
     return {
       compliant: w >= minWidth && h >= minHeight,
-      minRequired: `${minWidth} × ${minHeight}`,
       minHeight,
       minWidth,
+      sensorW: w,
+      sensorH: h,
       unpublished: false
     };
   };
@@ -1488,93 +1519,115 @@ export default function AnamorphicCalculator() {
   return (
     <div className="min-h-screen bg-gray-50 text-black">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 md:px-8 py-2">
-        <div className="mb-1 md:mb-2 py-2 md:py-3">
-          <div className="flex items-stretch justify-center gap-8 md:gap-16 overflow-hidden">
+        <div className="mb-1 md:mb-2 pt-0 pb-4 md:py-3">
+          <div className="relative">
+            <div className="absolute inset-x-0" style={{top:'50%', height:'1px', background:'#2563eb'}}></div>
+          <div className="relative flex items-stretch justify-center gap-8 md:gap-16 overflow-hidden">
             {/* Left lens - mirrored */}
-            <div className="flex flex-shrink-0 opacity-85 self-stretch items-stretch overflow-hidden" style={{transform: 'scaleX(-1)', paddingTop: '2px', paddingBottom: '2px'}}>
-              <svg width="220" height="100%" viewBox="0 0 220 100" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {/* Gray front group - 2 elements */}
-                <path d="M8 20 Q16 50 8 80" fill="#9ca3af"/>
-                <path d="M16 20 Q8 50 16 80" fill="#b8bec7"/>
-                <path d="M22 24 Q30 50 22 76" fill="#9ca3af"/>
-                {/* Blue anamorphic block */}
-                <rect x="36" y="20" width="14" height="60" rx="1" fill="#2563eb"/>
-                <rect x="52" y="24" width="8" height="52" rx="1" fill="#3b82f6"/>
-                {/* Gray mid group */}
-                <path d="M68 26 Q76 50 68 74" fill="#9ca3af"/>
-                <path d="M76 26 Q68 50 76 74" fill="#b8bec7"/>
-                {/* Green anamorphic crescent - signature element */}
-                <path d="M90 28 Q104 38 108 50 Q104 62 90 72 Q100 62 102 50 Q100 38 90 28Z" fill="#16a34a"/>
-                <path d="M102 32 Q112 40 114 50 Q112 60 102 68 Q110 60 112 50 Q110 40 102 32Z" fill="#22c55e"/>
-                {/* Gray rear group */}
-                <path d="M124 28 Q132 50 124 72" fill="#9ca3af"/>
-                <path d="M132 28 Q124 50 132 72" fill="#b8bec7"/>
-                <path d="M140 30 Q148 50 140 70" fill="#6b7280"/>
-                {/* Final blue element */}
-                <rect x="154" y="30" width="12" height="40" rx="1" fill="#2563eb"/>
-                {/* Rear gray elements */}
-                <path d="M174 34 Q181 50 174 66" fill="#b8bec7"/>
-                <path d="M181 36 Q188 50 181 64" fill="#9ca3af"/>
-                <path d="M192 38 Q199 50 192 62" fill="#b8bec7"/>
+            <div className="flex flex-shrink-0 opacity-85 self-stretch items-stretch overflow-hidden" style={{transform: 'scaleX(-1)'}}>
+              <svg width="220" height="100%" viewBox="0 0 220 76" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="0.9" xmlns="http://www.w3.org/2000/svg">
+
+                {/* Optical axis */}
+                <line x1="0" y1="38" x2="220" y2="38" strokeWidth="0.5" stroke="#2563eb" opacity="0.8"/>
+                {/* Large front meniscus - closed shape */}
+                <path d="M4 4 Q22 38 4 72 L4 72 Q10 38 4 4Z" strokeWidth="1"/>
+                {/* Second face of L1 */}
+                <path d="M18 10 Q10 38 18 66"/>
+                {/* L2: biconvex doublet - left face */}
+                <path d="M26 14 Q36 38 26 62"/>
+                {/* L2: right face */}
+                <path d="M36 14 Q26 38 36 62"/>
+                {/* cemented top/bottom lines */}
+                <path d="M36 14 L40 14"/>
+                <path d="M36 62 L40 62"/>
+                {/* L3: doublet right element */}
+                <path d="M40 14 Q32 38 40 62"/>
+                {/* L4: thin meniscus pair */}
+                <path d="M52 20 Q58 38 52 56"/>
+                <path d="M58 20 Q52 38 58 56"/>
+                {/* L5: plano element */}
+                <path d="M64 22 Q68 38 64 54"/>
+                <path d="M70 22 Q70 38 70 54"/>
+
+                {/* Cylindrical block - blue tinted rect with dashed center */}
+                <path d="M88 12 L104 12 Q100 38 104 64 L88 64 Q92 38 88 12Z" fill="#4ade80" strokeWidth="0.9"/>
+                {/* L7: corrector doublet left */}
+                <path d="M114 18 Q120 38 114 58"/>
+                <path d="M120 18 Q114 38 120 58"/>
+                <path d="M120 18 L124 18"/>
+                <path d="M120 58 L124 58"/>
+                <path d="M124 18 Q130 38 124 58"/>
+                {/* Green cylindrical crescent */}
+                <path d="M136 16 Q150 24 154 38 Q150 52 136 60 Q148 52 150 38 Q148 24 136 16Z" fill="white" strokeWidth="0.9"/>
+                {/* Rear doublet */}
+                <path d="M164 20 Q170 38 164 56"/>
+                <path d="M170 20 Q164 38 170 56"/>
+                <path d="M174 20 Q180 38 174 56"/>
+                <path d="M180 20 Q174 38 180 56"/>
+                {/* Image plane */}
+                <line x1="192" y1="16" x2="192" y2="60" strokeWidth="0.7" opacity="0.5"/>
               </svg>
             </div>
-            {/* Center: title + divider + buttons */}
-            <div className="text-center flex-shrink-0">
-              <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light tracking-tight mb-1 md:mb-2 text-black" style={{ fontWeight: 300, letterSpacing: '-1px' }}>
-                ANAMORPHIC LENS CALCULATOR
-              </h1>
-              <div className="w-12 h-px bg-black bg-opacity-30 mx-auto mb-3"></div>
-              <div className="flex gap-3 justify-center">
-                <button
-                  onClick={() => setFormatType('digital')}
-                  className={`px-6 py-1.5 rounded text-sm font-bold transition-all border ${
-                    formatType === 'digital'
-                      ? 'bg-slate-400 text-gray-900 border-slate-400'
-                      : 'bg-white text-black border-black border-opacity-20 hover:border-opacity-40'
-                  }`}
-                >
-                  DIGITAL
-                </button>
-                <button
-                  onClick={() => setFormatType('film')}
-                  className={`px-6 py-1.5 rounded text-sm font-bold transition-all border ${
-                    formatType === 'film'
-                      ? 'bg-slate-400 text-gray-900 border-slate-400'
-                      : 'bg-white text-black border-black border-opacity-20 hover:border-opacity-40'
-                  }`}
-                >
-                  FILM
-                </button>
+            {/* Center: title + throughline + buttons */}
+            <div className="text-center flex-shrink-0" style={{display:'grid', gridTemplateRows:'1fr 1fr', height:'100%'}}>
+              <div style={{display:'flex', alignItems:'flex-end', justifyContent:'center', paddingBottom:'8px'}}>
+                <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light tracking-tight text-black" style={{fontWeight:300, letterSpacing:'-1px', lineHeight:1}}>
+                  ANAMORPHIC LENS CALCULATOR
+                </h1>
+              </div>
+              <div style={{display:'flex', alignItems:'flex-start', justifyContent:'center', paddingTop:'8px'}}>
+                <div className="flex gap-3">
+                  <button onClick={() => setFormatType('digital')} className={btnClass(formatType === 'digital')}>DIGITAL</button>
+                  <button onClick={() => setFormatType('film')} className={btnClass(formatType === 'film')}>FILM</button>
+                </div>
               </div>
             </div>
             {/* Right lens */}
-            <div className="flex flex-shrink-0 opacity-85 self-stretch items-stretch overflow-hidden" style={{paddingTop: '2px', paddingBottom: '2px'}}>
-              <svg width="220" height="100%" viewBox="0 0 220 100" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {/* Gray front group - 2 elements */}
-                <path d="M8 20 Q16 50 8 80" fill="#9ca3af"/>
-                <path d="M16 20 Q8 50 16 80" fill="#b8bec7"/>
-                <path d="M22 24 Q30 50 22 76" fill="#9ca3af"/>
-                {/* Blue anamorphic block */}
-                <rect x="36" y="20" width="14" height="60" rx="1" fill="#2563eb"/>
-                <rect x="52" y="24" width="8" height="52" rx="1" fill="#3b82f6"/>
-                {/* Gray mid group */}
-                <path d="M68 26 Q76 50 68 74" fill="#9ca3af"/>
-                <path d="M76 26 Q68 50 76 74" fill="#b8bec7"/>
-                {/* Green anamorphic crescent - signature element */}
-                <path d="M90 28 Q104 38 108 50 Q104 62 90 72 Q100 62 102 50 Q100 38 90 28Z" fill="#16a34a"/>
-                <path d="M102 32 Q112 40 114 50 Q112 60 102 68 Q110 60 112 50 Q110 40 102 32Z" fill="#22c55e"/>
-                {/* Gray rear group */}
-                <path d="M124 28 Q132 50 124 72" fill="#9ca3af"/>
-                <path d="M132 28 Q124 50 132 72" fill="#b8bec7"/>
-                <path d="M140 30 Q148 50 140 70" fill="#6b7280"/>
-                {/* Final blue element */}
-                <rect x="154" y="30" width="12" height="40" rx="1" fill="#2563eb"/>
-                {/* Rear gray elements */}
-                <path d="M174 34 Q181 50 174 66" fill="#b8bec7"/>
-                <path d="M181 36 Q188 50 181 64" fill="#9ca3af"/>
-                <path d="M192 38 Q199 50 192 62" fill="#b8bec7"/>
+            <div className="flex flex-shrink-0 opacity-85 self-stretch items-stretch overflow-hidden">
+              <svg width="220" height="100%" viewBox="0 0 220 76" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="0.9" xmlns="http://www.w3.org/2000/svg">
+
+                {/* Optical axis */}
+                <line x1="0" y1="38" x2="220" y2="38" strokeWidth="0.5" stroke="#2563eb" opacity="0.8"/>
+                {/* Large front meniscus - closed shape */}
+                <path d="M4 4 Q22 38 4 72 L4 72 Q10 38 4 4Z" strokeWidth="1"/>
+                {/* Second face of L1 */}
+                <path d="M18 10 Q10 38 18 66"/>
+                {/* L2: biconvex doublet - left face */}
+                <path d="M26 14 Q36 38 26 62"/>
+                {/* L2: right face */}
+                <path d="M36 14 Q26 38 36 62"/>
+                {/* cemented top/bottom lines */}
+                <path d="M36 14 L40 14"/>
+                <path d="M36 62 L40 62"/>
+                {/* L3: doublet right element */}
+                <path d="M40 14 Q32 38 40 62"/>
+                {/* L4: thin meniscus pair */}
+                <path d="M52 20 Q58 38 52 56"/>
+                <path d="M58 20 Q52 38 58 56"/>
+                {/* L5: plano element */}
+                <path d="M64 22 Q68 38 64 54"/>
+                <path d="M70 22 Q70 38 70 54"/>
+
+                {/* Cylindrical block - blue tinted rect with dashed center */}
+                <path d="M88 12 L104 12 Q100 38 104 64 L88 64 Q92 38 88 12Z" fill="#4ade80" strokeWidth="0.9"/>
+                {/* L7: corrector doublet left */}
+                <path d="M114 18 Q120 38 114 58"/>
+                <path d="M120 18 Q114 38 120 58"/>
+                <path d="M120 18 L124 18"/>
+                <path d="M120 58 L124 58"/>
+                <path d="M124 18 Q130 38 124 58"/>
+                {/* Green cylindrical crescent */}
+                <path d="M136 16 Q150 24 154 38 Q150 52 136 60 Q148 52 150 38 Q148 24 136 16Z" fill="white" strokeWidth="0.9"/>
+                {/* Rear doublet */}
+                <path d="M164 20 Q170 38 164 56"/>
+                <path d="M170 20 Q164 38 170 56"/>
+                <path d="M174 20 Q180 38 174 56"/>
+                <path d="M180 20 Q174 38 180 56"/>
+                {/* Image plane */}
+                <line x1="192" y1="16" x2="192" y2="60" strokeWidth="0.7" opacity="0.5"/>
               </svg>
             </div>
+          </div>
           </div>
         </div>
         {/* DEFAULTS */}
@@ -1584,6 +1637,7 @@ export default function AnamorphicCalculator() {
             <input
               key={formatType}
               type="checkbox"
+              style={{accentColor: '#4ade80'}}
               checked={showDefaults}
               onChange={(e) => {
                 setShowDefaults(e.target.checked);
@@ -1728,31 +1782,39 @@ export default function AnamorphicCalculator() {
                           <div className="bg-gray-100 border border-black border-opacity-15 rounded-lg p-2 md:p-4 overflow-hidden"><div className="text-black text-xs sm:text-sm font-bold tracking-widest mb-2">CROP RIGHT</div><div className="text-sm sm:text-base md:text-xl lg:text-2xl font-bold break-all text-black">{calculateDigital.croppedPixelWidth < calculateDigital.usedPixelWidth ? Math.round((calculateDigital.usedPixelWidth - calculateDigital.croppedPixelWidth) / 2) : 0}</div><div className="text-black text-xs mt-2">pixels</div></div>
                         </div>
                         {calculateDigital?.netflixCompliance && (
-                          <div className="mt-3">
+                          <div className="mt-3 border-t border-black border-opacity-10 pt-3">
+                            <div className="flex items-center justify-between mb-2">
+                              <p className="text-xs font-bold tracking-widest opacity-40">NETFLIX UHD</p>
+                              {!calculateDigital.netflixCompliance.unpublished && (
+                                <span className={`text-xs font-bold px-2 py-0.5 rounded ${calculateDigital.netflixCompliance.compliant ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-600'}`}>
+                                  {calculateDigital.netflixCompliance.compliant ? '✓ APPROVED' : '✗ NOT APPROVED'}
+                                </span>
+                              )}
+                            </div>
                             {calculateDigital.netflixCompliance.unpublished ? (
                               <div className="flex items-center justify-between gap-2">
                                 <div>
-                                  <p className="text-black text-opacity-40 text-xs font-bold tracking-widest">CURRENT CAPTURE</p>
+                                  <p className="text-black text-opacity-40 text-xs font-bold tracking-widest">SENSOR CAPTURE</p>
                                   <p className="font-mono text-sm font-bold text-black mt-0.5">{calculateDigital.pixelWidth}×{calculateDigital.pixelHeight}</p>
                                 </div>
                                 <div className="text-right">
-                                  <p className="text-black text-opacity-40 text-xs font-bold tracking-widest">NETFLIX MIN CAPTURE</p>
+                                  <p className="text-black text-opacity-40 text-xs font-bold tracking-widest">NETFLIX MIN</p>
                                   <p className="text-sm font-bold text-black text-opacity-40 mt-0.5 italic">unpublished</p>
                                 </div>
                               </div>
                             ) : (
-                              <div className="flex items-center justify-between gap-2">
-                                <div>
-                                  <p className="text-black text-opacity-40 text-xs font-bold tracking-widest">CURRENT CAPTURE</p>
-                                  <p className="font-mono text-sm font-bold text-black mt-0.5">{calculateDigital.pixelWidth}×{calculateDigital.pixelHeight}</p>
+                              <div className="flex flex-col gap-1.5">
+                                <div className="flex items-center justify-between gap-2">
+                                  <p className="text-black text-opacity-40 text-xs font-bold tracking-widest">SENSOR CAPTURE</p>
+                                  <p className="font-mono text-sm font-bold text-black">{calculateDigital.netflixCompliance.sensorW}×{calculateDigital.netflixCompliance.sensorH}</p>
                                 </div>
-                                <div className={calculateDigital.netflixCompliance.compliant ? "text-2xl font-bold text-green-600 flex-shrink-0" : "text-2xl font-bold text-red-500 flex-shrink-0"}>
-                                  {calculateDigital.netflixCompliance.compliant ? "✓" : "✗"}
-                                </div>
-                                <div className="text-right">
+                                <div className="flex items-center justify-between gap-2">
                                   <p className="text-black text-opacity-40 text-xs font-bold tracking-widest">NETFLIX MIN CAPTURE</p>
-                                  <p className="font-mono text-sm font-bold text-black mt-0.5">~{calculateDigital.netflixCompliance.minWidth}×{calculateDigital.netflixCompliance.minHeight}</p>
+                                  <p className={`font-mono text-sm font-bold ${calculateDigital.netflixCompliance.compliant ? 'text-black' : 'text-red-500'}`}>~{calculateDigital.netflixCompliance.minWidth}×{calculateDigital.netflixCompliance.minHeight}</p>
                                 </div>
+                                {!calculateDigital.netflixCompliance.compliant && (
+                                  <p className="text-xs text-red-500 opacity-80 mt-0.5">Sensor capture is below the Netflix UHD minimum for this squeeze and aspect ratio.</p>
+                                )}
                               </div>
                             )}
                           </div>
@@ -1910,31 +1972,39 @@ export default function AnamorphicCalculator() {
                                 <div className="bg-gray-100 border border-black border-opacity-15 rounded-lg p-2 md:p-4 overflow-hidden"><div className="text-black text-xs sm:text-sm font-bold tracking-widest mb-2">CROP RIGHT</div><div className="text-sm sm:text-base md:text-xl lg:text-2xl font-bold break-all text-black">{compCalcResult.croppedPixelWidth < compCalcResult.usedPixelWidth ? Math.round((compCalcResult.usedPixelWidth - compCalcResult.croppedPixelWidth) / 2) : 0}</div><div className="text-black text-xs mt-2">pixels</div></div>
                               </div>
                               {compCalcResult?.netflixCompliance && (
-                                <div className="mt-3">
+                                <div className="mt-3 border-t border-black border-opacity-10 pt-3">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <p className="text-xs font-bold tracking-widest opacity-40">NETFLIX UHD</p>
+                                    {!compCalcResult.netflixCompliance.unpublished && (
+                                      <span className={`text-xs font-bold px-2 py-0.5 rounded ${compCalcResult.netflixCompliance.compliant ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-600'}`}>
+                                        {compCalcResult.netflixCompliance.compliant ? '✓ APPROVED' : '✗ NOT APPROVED'}
+                                      </span>
+                                    )}
+                                  </div>
                                   {compCalcResult.netflixCompliance.unpublished ? (
                                     <div className="flex items-center justify-between gap-2">
                                       <div>
-                                        <p className="text-black text-opacity-40 text-xs font-bold tracking-widest">CURRENT CAPTURE</p>
+                                        <p className="text-black text-opacity-40 text-xs font-bold tracking-widest">SENSOR CAPTURE</p>
                                         <p className="font-mono text-sm font-bold text-black mt-0.5">{compCalcResult.pixelWidth}×{compCalcResult.pixelHeight}</p>
                                       </div>
                                       <div className="text-right">
-                                        <p className="text-black text-opacity-40 text-xs font-bold tracking-widest">NETFLIX MIN CAPTURE</p>
+                                        <p className="text-black text-opacity-40 text-xs font-bold tracking-widest">NETFLIX MIN</p>
                                         <p className="text-sm font-bold text-black text-opacity-40 mt-0.5 italic">unpublished</p>
                                       </div>
                                     </div>
                                   ) : (
-                                    <div className="flex items-center justify-between gap-2">
-                                      <div>
-                                        <p className="text-black text-opacity-40 text-xs font-bold tracking-widest">CURRENT CAPTURE</p>
-                                        <p className="font-mono text-sm font-bold text-black mt-0.5">{compCalcResult.pixelWidth}×{compCalcResult.pixelHeight}</p>
+                                    <div className="flex flex-col gap-1.5">
+                                      <div className="flex items-center justify-between gap-2">
+                                        <p className="text-black text-opacity-40 text-xs font-bold tracking-widest">SENSOR CAPTURE</p>
+                                        <p className="font-mono text-sm font-bold text-black">{compCalcResult.netflixCompliance.sensorW}×{compCalcResult.netflixCompliance.sensorH}</p>
                                       </div>
-                                      <div className={compCalcResult.netflixCompliance.compliant ? "text-2xl font-bold text-green-600 flex-shrink-0" : "text-2xl font-bold text-red-500 flex-shrink-0"}>
-                                        {compCalcResult.netflixCompliance.compliant ? "✓" : "✗"}
-                                      </div>
-                                      <div className="text-right">
+                                      <div className="flex items-center justify-between gap-2">
                                         <p className="text-black text-opacity-40 text-xs font-bold tracking-widest">NETFLIX MIN CAPTURE</p>
-                                        <p className="font-mono text-sm font-bold text-black mt-0.5">~{compCalcResult.netflixCompliance.minWidth}×{compCalcResult.netflixCompliance.minHeight}</p>
+                                        <p className={`font-mono text-sm font-bold ${compCalcResult.netflixCompliance.compliant ? 'text-black' : 'text-red-500'}`}>~{compCalcResult.netflixCompliance.minWidth}×{compCalcResult.netflixCompliance.minHeight}</p>
                                       </div>
+                                      {!compCalcResult.netflixCompliance.compliant && (
+                                        <p className="text-xs text-red-500 opacity-80 mt-0.5">Sensor capture is below the Netflix UHD minimum for this squeeze and aspect ratio.</p>
+                                      )}
                                     </div>
                                   )}
                                 </div>

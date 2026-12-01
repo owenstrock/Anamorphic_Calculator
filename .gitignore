@@ -1,0 +1,10 @@
+# dependencies and build output (rebuilt automatically)
+node_modules/
+build/
+
+# test output
+playwright-report/
+test-results/
+
+# macOS
+.DS_Store
